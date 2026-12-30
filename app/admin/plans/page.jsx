@@ -1,0 +1,3 @@
+import { catalog, checkoutEnabled } from '@/lib/whop.mjs';
+import { requireAdmin } from '@/lib/auth'; import { settings } from '@/lib/db.mjs'; import { PlanForm } from '@/components/Admin';
+export default async function Page() { await requireAdmin(); const s = settings(); return <><div className="bar"><div><h1>Plans and prices</h1><p className="mid" style={{ marginTop: 8 }}>Saving updates the live offers. Changing a linked price or allowance may disable Whop checkout.</p></div></div><PlanForm offers={catalog.map(x => ({ id:x.id,price:x.price,credits:x.credits,characters:x.characters,ready:checkoutEnabled(s,x.id) }))} plans={s.plans} packs={s.packs} /></>; }

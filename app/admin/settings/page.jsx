@@ -1,0 +1,2 @@
+import { requireAdmin } from '@/lib/auth'; import { settings } from '@/lib/db.mjs'; import { hasWriter, WRITERS } from '@/lib/writer.mjs'; import { Controls } from '@/components/Admin';
+export default async function Page() { await requireAdmin(); const { plans, packs, ...s } = settings(); return <><div className="bar"><h1>Controls</h1></div><Controls s={s} writers={WRITERS} keySet={hasWriter()} /></>; }

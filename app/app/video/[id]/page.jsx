@@ -1,0 +1,5 @@
+import "@/app/editor.css";
+import "@/app/workbench.css";
+ import { hasWriter } from "@/lib/writer.mjs"; import { notFound } from 'next/navigation'; import { requireUser } from '@/lib/auth'; import { all, one } from '@/lib/db.mjs'; import { me, myCharacters, publicSettings } from '@/lib/people'; import { Editor } from '@/components/Editor';
+export const metadata = { title: 'Editor', robots: { index: false } };
+export default async function Page({ params }) { const u = await requireUser(), { id } = await params, v = one('SELECT id,title,style,project,seconds,status,exports,exported,updated,revision FROM videos WHERE id=? AND user=?', id, u.id); if (!v) notFound(); const s = publicSettings(), job = one('SELECT status,progress FROM jobs WHERE video=? ORDER BY created DESC LIMIT 1', id); return <Editor video={{ ...v, project: JSON.parse(v.project), job }} me={me(u)} mine={myCharacters(u.id)} prices={{ per45: s.creditsPer45, again: s.reExport, max: s.maxSeconds, mark: s.watermark }} writer={hasWriter()} />; }

@@ -1,0 +1,1 @@
+import Link from 'next/link'; export default () => <main style={{ minHeight: '100dvh', display: 'grid', placeContent: 'center', justifyItems: 'center', gap: 18, textAlign: 'center', padding: 20 }}><img src="/art/characters/skeleton/shock.webp" alt="" width="230" /><h1 style={{ fontSize: 48 }}>Nothing here but bones</h1><Link className="btn red" href="/">Go home</Link></main>;

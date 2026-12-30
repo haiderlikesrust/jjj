@@ -1,0 +1,130 @@
+/* A single, playable example sits between two stills. */
+.homePage{--berry:#d91b51;--cream:#fff6dc;overflow:clip}
+.homeIntro{
+  width:min(1720px,100% - 36px);margin-inline:auto;isolation:isolate;position:relative;
+  padding:clamp(42px,4.5vw,80px) clamp(32px,5.5vw,105px);border-radius:40px;
+  background:linear-gradient(110deg,#fff3ca 12%,#ffe79a 59%,#ffdb66);
+  display:grid;grid-template-columns:46% 49%;justify-content:space-between;align-items:center;overflow:hidden
+}
+.homeIntro:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#db8c3866 1px,transparent 1.4px);background-size:16px 16px;mask-image:linear-gradient(90deg,transparent 46%,#000);z-index:-2}
+.homeIntro:after{content:'';position:absolute;left:52%;top:50%;width:44%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:#fff2c698;box-shadow:0 0 0 40px #fff3b735;z-index:-1}
+.introCopy h1{font-size:clamp(60px,7.5vw,130px);line-height:.94;letter-spacing:-.033em;font-weight:820}
+.introCopy h1 span{position:relative;display:inline-block;color:var(--berry)}
+.introCopy h1 svg{width:98%;position:absolute;left:2%;bottom:-.19em;transform:rotate(-1deg)}
+.introCopy>p{margin:clamp(28px,2.7vw,48px) 0 24px;max-width:43ch;font-size:clamp(17px,1.5vw,23px);line-height:1.47;font-weight:500;color:#403950}
+.introForm{background:white;border-radius:24px;padding:18px 16px 15px;box-shadow:0 10px 30px -12px #8a4c1438,0 1px 3px #704e2814}
+.introForm:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.introForm textarea{display:block;background:transparent;width:100%;border:none;padding:0 4px;resize:none;line-height:1.4;outline:none;font-size:clamp(17px,1.4vw,21px);font-weight:500}
+.introForm textarea::placeholder{color:#76718a;opacity:1}
+.introForm>div,.suggestIdea,.introNotes,.introNotes span,.showcaseTitle,.homePacks,.homePacks a{display:flex;align-items:center}
+.introForm>div{justify-content:space-between;gap:10px;margin-top:12px}
+.introForm .red{background:var(--berry);font-size:16px;min-height:49px;box-shadow:0 5px 14px -7px #b81a4b80}
+.introForm .red:hover{background:#bd0f43}
+.suggestIdea{min-height:44px;gap:8px;padding:0 9px;font-size:15px;border-radius:12px;font-weight:650;color:var(--mid)}
+.suggestIdea:hover{background:var(--soft);color:var(--ink)}
+.suggestIdea svg{transition:transform .25s}
+.suggestIdea:hover svg{transform:rotate(-22deg)}
+.introNotes{margin:17px 0 0 5px;gap:7px 20px;flex-wrap:wrap}
+.introNotes span{gap:5px;font-size:14px;font-weight:600;color:#534435}
+.introNotes svg{font-size:16px}
+.showcase{width:100%;max-width:690px;justify-self:center;display:grid;justify-items:center;gap:19px}
+.posterFan{width:100%;position:relative;isolation:isolate;display:grid;place-items:center;padding-top:2%}
+.shine{position:absolute;color:var(--ink);z-index:2;pointer-events:none}
+.shineLeft{width:10%;height:auto;top:0;left:9%;transform:rotate(-12deg)}
+.shineRight{width:7%;height:auto;bottom:0;right:9%;transform:rotate(11deg)}
+.fanSide,.fanFront{background:#fff;aspect-ratio:9/16;box-shadow:0 24px 46px -21px #633d2073,0 5px 12px #5933191a;border:clamp(4px,.48vw,8px) solid white;border-radius:clamp(22px,2.4vw,42px);overflow:hidden}
+.fanSide{position:absolute;width:38%;z-index:-1;top:14%;transition:transform .25s ease-out}
+.fanSide.previous{left:3%;transform:rotate(-11deg)}
+.fanSide.next{right:3%;transform:rotate(11deg)}
+.fanSide img,.fanFront video{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.fanSide span,.showcaseActions button{display:grid;place-items:center;border-radius:50%;font-size:20px;width:44px;height:44px}
+.fanSide span{position:absolute;top:50%;background:#fffffff2;box-shadow:0 4px 12px #23204638}
+.fanSide.previous span{left:10%;transform:translateY(-50%) rotate(11deg)}
+.fanSide.next span{right:10%;transform:translateY(-50%) rotate(-11deg)}
+.fanSide:hover span{background:var(--ink);color:white}
+.fanFront{position:relative;width:49%;border-color:var(--ink);background:var(--ink)}
+.showcaseActions{display:flex;justify-content:center;gap:12px;align-items:center;min-width:0;width:100%}
+.showcaseActions button{background:#ffffffcf;color:var(--ink);flex:none;box-shadow:0 2px 6px #633d2017}
+.showcaseActions button:hover{background:var(--ink);color:white}
+.showcaseActions .showcaseTitle{justify-content:center;min-width:0;max-width:64%;min-height:44px}
+.showcaseTitle{gap:6px;font-size:16px;line-height:1.3;text-align:center;font-weight:700;max-width:92%;min-height:34px}
+.showcaseTitle svg{flex:none}
+.showcaseTitle:hover span{text-decoration:underline;text-underline-offset:4px}
+.homePage .sec{padding-top:clamp(70px,6.5vw,115px);scroll-margin-top:10px}
+.homePage .sec h2,.homePage .end h2{font-size:clamp(36px,4vw,70px);letter-spacing:-.03em}
+.homePage .styl,.homePage .mdemo{padding:clamp(24px,3.4vw,60px);gap:clamp(20px,3vw,50px)}
+.homePage .styl .styv{max-width:310px;justify-self:center;width:100%}
+.homePage .styt .stybs{gap:7px;margin-top:20px}
+.homePage .stybs button{font-size:clamp(15px,1.1vw,18px);padding:12px 14px}
+.homePage .mdf{width:min(100%,345px);justify-self:center}
+@media(min-width:1181px){
+  .homePage .styl{grid-template-columns:minmax(0,1.45fr) minmax(240px,25vw) minmax(0,.88fr)}
+}
+@media(min-width:861px) and (max-width:1180px){
+  .homePage .styt{grid-column:1;grid-row:1}
+  .homePage .styc{order:0;grid-column:1;grid-row:2}
+  .homePage .styv{grid-column:2;grid-row:1/3}
+  .homePage .styc img{display:none}
+  .homePage .styc p{max-width:38ch}
+}
+@media(max-width:860px){
+  .homePage .stybs{margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity}
+  .homePage .stybs button{scroll-snap-align:center}
+}
+@media(max-width:420px){
+  .homePage .styc{grid-template-columns:minmax(0,1fr);gap:10px}
+  .homePage .styc img{display:none}
+  .homePage .styc p{max-width:none}
+}
+.homePage .head{margin-bottom:clamp(22px,2.2vw,36px)}
+.homePage .head p{max-width:54ch;margin-top:12px}
+.homePacks{justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.homePacks b{margin-right:7px}
+.homePacks a{gap:8px;background:var(--soft);padding:11px 17px;font-size:15px;font-weight:650;border-radius:16px}
+.homePacks a:hover{background:var(--butter)}
+@media(min-width:861px) and (max-width:1070px){
+  .homeIntro{padding:42px 3.5vw}
+  .introNotes{gap:5px 11px}
+  .introNotes span{font-size:13px}
+  .introForm .red{padding:0 15px}
+}
+@media(max-width:860px){
+  .homeIntro{grid-template-columns:1fr;gap:26px;width:calc(100% - 22px);text-align:center;padding:36px 19px 24px;border-radius:30px}
+  .homeIntro:after{width:82%;top:auto;bottom:-6%;left:9%;transform:none}
+  .homeIntro:before{mask-image:linear-gradient(transparent 42%,#000)}
+  .introCopy{width:min(100%,530px);justify-self:center}
+  .introCopy h1{font-size:clamp(56px,11.9vw,82px)}
+  .introCopy>p{margin:25px auto 20px;font-size:17px;max-width:38ch}
+  .introNotes{justify-content:center;margin:14px auto 0;gap:8px 14px}
+  .introNotes span{font-size:13px}
+  .showcase{max-width:410px;gap:14px}
+  .fanFront{width:51%}
+  .homePage .sec{padding-top:60px}
+}
+@media(max-width:500px){
+  .homeIntro{padding:30px 13px 17px;gap:19px}
+  .introCopy>p{font-size:16px;line-height:1.4;margin:21px auto 17px}
+  .introForm{padding:13px 11px 11px;border-radius:19px}
+  .introForm textarea{font-size:16px}
+  .introForm>div{margin-top:9px;gap:3px}
+  .introForm .red,.suggestIdea{font-size:14px;gap:6px;min-height:44px}
+  .introForm .red{padding:0 14px}
+  .suggestIdea{padding-inline:6px}
+  .introNotes{gap:5px 10px}
+  .introNotes span{font-size:12px;gap:3px}
+  .introNotes svg{font-size:13px}
+  .showcaseActions{gap:8px}
+  .showcaseActions .showcaseTitle{font-size:15px}
+  .fanSide span,.showcaseActions button{font-size:18px;width:40px;height:40px}
+  .homePacks b{width:100%;text-align:center}
+  .homePage .styl,.homePage .mdemo{padding:21px 16px}
+  .homePage .styl .styv{max-width:240px}
+}
+@media(max-width:360px){
+  .introForm .red,.suggestIdea{font-size:13px;padding-inline:8px}
+  .introNotes span:nth-child(3){display:none}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .fanSide.previous:hover{transform:translateX(-4%) rotate(-13deg)}
+  .fanSide.next:hover{transform:translateX(4%) rotate(13deg)}
+}

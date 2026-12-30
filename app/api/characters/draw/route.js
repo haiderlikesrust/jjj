@@ -1,0 +1,20 @@
+import '@/public/engine/drawn.js'; import { mkdir, readFile, writeFile } from 'node:fs/promises'; import path from 'node:path'; import sharp from 'sharp'; import { go, moveCredits, newId, now, one, settings } from '@/lib/db.mjs'; import { api, apiUser, HttpError, tooMany } from '@/lib/auth'; import { me, words } from '@/lib/people'; import { drawPerson } from '@/lib/artist.mjs'; import { hasWriter } from '@/lib/writer.mjs'; import { owned } from '@/lib/project.mjs';
+export const maxDuration = 300;
+const busy = (globalThis.__jellydraw ||= new Set());
+/* Draws a character as code, so it can move in every way. Credits are taken first and always given back when the drawing fails. */
+export const POST = api(async (req) => {
+  const u = await apiUser(req), b = await req.json(), s = settings(); if (!s.characterMaker) throw new HttpError(503, 'Drawing characters is paused for a moment'); if (!hasWriter()) throw new HttpError(503, 'Drawing is not switched on yet. You can upload a picture or start from the cast.');
+  const old = b.id ? one('SELECT * FROM characters WHERE id=? AND user=?', String(b.id), u.id) : null; if (b.id && !old) throw new HttpError(404, 'Character not found'); const max = me(u).characters; if (!old && one('SELECT COUNT(*) n FROM characters WHERE user=?', u.id).n >= max) throw new HttpError(403, `Your plan includes ${max} saved character${max === 1 ? '' : 's'}`);
+  const look = words(b.look, 1500), change = old?.drawing ? words(b.change, 600) : '', from = !change && owned(b.from, u.id) ? b.from : null, name = words(b.name, 30); if (look.length < 4 && !from && !change) throw new HttpError(400, 'Describe your character in a few words'); if (from && !b.consent && from !== JSON.parse(old?.poses || '{}').idle) throw new HttpError(400, 'Please confirm you are allowed to use this picture');
+  if (busy.has(u.id)) throw new HttpError(429, 'One drawing at a time. The last one is still being made.'); if (u.role !== 'admin' && tooMany(`draw:${u.id}`, 40, 1440)) throw new HttpError(429, 'That is a lot of drawings for one day. Come back tomorrow.');
+  const cost = u.role === 'admin' ? 0 : s.characterCredits; let paid = false; busy.add(u.id);
+  try {
+    if (cost) { moveCredits(u.id, -cost, change ? 'Character changed' : 'Character drawn'); paid = true; }
+    const picture = from && { type: 'jpeg', data: await sharp(await readFile(path.join(process.cwd(), 'data', from))).flatten({ background: '#ffffff' }).resize(900, 900, { fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 82 }).toBuffer() };
+    const r = await drawPerson({ look, change, old: change ? JSON.parse(old.drawing) : null, picture, user: u.id }), dir = path.join(process.cwd(), 'data/uploads', u.id), f = `${newId()}.webp`; await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, f), await sharp(Buffer.from(decodeURIComponent(globalThis.JellyDrawn.still(r.drawing).split(',').slice(1).join(',')))).resize(700, 700).webp({ quality: 90 }).toBuffer());
+    const src = `/uploads/${u.id}/${f}`, title = name || (old && old.name) || r.name || 'New character', about = (change ? old.about : look || old?.about || '').slice(0, 300), id = old?.id || newId(), d = JSON.stringify(r.drawing);
+    if (old) go('UPDATE characters SET name=?,about=?,drawing=?,src=?,poses=NULL,moves=NULL,base=NULL,hue=0 WHERE id=?', title, about, d, src, id); else go('INSERT INTO characters(id,user,name,base,hue,src,about,drawing,created) VALUES(?,?,?,NULL,0,?,?,?,?)', id, u.id, title, src, about, d, now());
+    return Response.json({ id, name: title, about, src, drawing: r.drawing, credits: one('SELECT credits FROM users WHERE id=?', u.id).credits });
+  } catch (e) { if (paid) moveCredits(u.id, cost, 'Refund: the drawing failed'); if (e.status) throw e; console.error('draw', e.message); throw new HttpError(502, e.broke ? 'The AI has run out of credit for now. Your credits are back.' : 'The drawing did not work this time. Your credits are back, so please try again.'); } finally { busy.delete(u.id); }
+});

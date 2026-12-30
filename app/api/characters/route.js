@@ -1,0 +1,11 @@
+import { go, newId, now, one } from '@/lib/db.mjs'; import { api, apiUser, HttpError } from '@/lib/auth'; import { me, myCharacters, words } from '@/lib/people'; import { character } from '@/lib/catalog.mjs'; import { owned } from '@/lib/project.mjs';
+export const GET = api(async (req) => Response.json({ characters: myCharacters((await apiUser(req)).id) }));
+export const POST = api(async (req) => {
+  const u = await apiUser(req), b = await req.json(), max = me(u).characters; if (!b.id && one('SELECT COUNT(*) n FROM characters WHERE user=?', u.id).n >= max) throw new HttpError(403, `Your plan includes ${max} saved character${max === 1 ? '' : 's'}`);
+  const name = words(b.name, 30), hue = Math.max(-180, Math.min(180, Math.round(+b.hue || 0))), about = words(b.about, 200); if (!name) throw new HttpError(400, 'Give your character a name');
+  const old = b.id && one('SELECT * FROM characters WHERE id=? AND user=?', String(b.id), u.id); if (b.id && !old) throw new HttpError(404, 'Character not found'); if (old?.rig && (!b.src || b.src === old.src)) { go('UPDATE characters SET name=?,hue=?,about=?,ready=1 WHERE id=?', name, hue, about || old.about, old.id); return Response.json({ id: old.id }); } if (old?.poses || old?.drawing) { go('UPDATE characters SET name=?,hue=?,about=?,ready=1 WHERE id=?', name, hue, about || old.about, old.id); return Response.json({ id: old.id }); }
+  const src = owned(b.src, u.id) ? b.src : null, base = src ? null : character(b.base)?.id; if (!src && !base) throw new HttpError(400, 'Pick a character or upload a picture'); if (src && src !== old?.src && !b.consent) throw new HttpError(400, 'Please confirm you are allowed to use this picture');
+  if (old) { go('UPDATE characters SET name=?,hue=?,about=?,base=?,src=?,moves=?,rig=NULL,spec=NULL,ready=1 WHERE id=?', name, hue, about, base, src, src && src === old.src ? old.moves : null, old.id); return Response.json({ id: old.id }); }
+  const id = newId(); go('INSERT INTO characters(id,user,name,base,hue,src,about,created) VALUES(?,?,?,?,?,?,?,?)', id, u.id, name, base, hue, src, about, now()); return Response.json({ id });
+});
+export const DELETE = api(async (req) => { const u = await apiUser(req); go('DELETE FROM characters WHERE id=? AND user=?', String((await req.json()).id), u.id); return Response.json({ ok: 1 }); });

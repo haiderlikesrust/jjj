@@ -1,0 +1,25 @@
+# Only application inputs enter the build context.
+**
+!package.json
+!package-lock.json
+!next.config.mjs
+!jsconfig.json
+!instrumentation.js
+!app/
+!app/**
+!components/
+!components/**
+!lib/
+!lib/**
+!public/
+!public/**
+!engine3d/
+!engine3d/**
+!worker/
+!worker/**
+!deploy/
+!deploy/**
+**/.env*
+**/*.db*
+**/*.pem
+**/*.key

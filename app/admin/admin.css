@@ -1,0 +1,244 @@
+/* Management workspace */
+.adminApp{--admin-line:#e5e3ef;--berry:#db2055;background:#f7f6fb;font-size:16px}
+.adminApp .main{max-width:1590px;padding:clamp(22px,2.6vw,46px) clamp(16px,2.8vw,52px) 60px}
+.adminApp .bar{margin:0 0 24px;flex-wrap:wrap}
+.adminApp .bar>div:first-child{min-width:0}
+.adminApp .main h1{font-size:clamp(34px,3vw,47px);letter-spacing:-.035em;display:flex;align-items:center;gap:11px}
+.adminApp .bar p{font-size:16px;margin-top:7px;max-width:66ch}
+.adminApp h1 small{font:700 15px Gabarito;background:#eae6fa;border-radius:10px;padding:5px 11px;color:#534993}
+.adminApp .side{border-right:1px solid var(--admin-line);gap:20px}
+.adminApp .side nav a{border-radius:14px;color:var(--mid);font-size:15px}
+.adminMore{display:none}
+.adminApp .side nav a.on,.adminApp .adminMore.on{background:var(--ink);color:white}
+.adminApp .side nav a .tag{margin-left:auto;padding:2px 8px;font-size:12px}
+.adminName{font-size:13px;font-weight:750;display:flex;align-items:center;gap:7px;margin:0 12px;width:max-content;background:#eeeafd;color:#55419a;padding:6px 13px;border-radius:12px}
+.adminApp .main .btn{border-radius:13px}
+.adminApp .main .btn.white{border:1px solid var(--admin-line)}
+.adminApp .bar .btn{min-height:42px}
+.rangeTools,.rangeTools nav,.rangeTools .row,.liveToggle{display:flex;gap:8px;align-items:center}
+.rangeTools nav{padding:4px;background:#eae8f4;border-radius:14px;gap:2px}
+.rangeTools nav a{font-size:14px;font-weight:650;color:var(--mid);border-radius:11px;padding:7px 12px}
+.rangeTools nav a[aria-current]{background:white;color:var(--ink);box-shadow:0 2px 5px #23204612}
+.reportLayout,.factGrid,.detailGrid,.metricGrid,.trends{display:grid;gap:16px;min-width:0}
+.reportLayout{grid-template-columns:minmax(0,1fr) minmax(235px,25%);align-items:stretch}
+.trends{grid-template-columns:minmax(0,1fr)}
+.adminPanel,.metricGrid button,.adminApp :is(.tw,.box,.sect),.recordSearch,.adminEmpty{
+  border-radius:21px;min-width:0;border:1px solid var(--admin-line);background:white;box-shadow:0 2px 6px -4px #19144612
+}
+.adminPanel{padding:22px;overflow:hidden}
+.adminPanel h2,.adminEmpty h2{font-size:23px;line-height:1.2;letter-spacing:-.02em}
+.adminPanel small{font-size:14px;color:var(--mid)}
+.metricGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metricGrid button{text-align:left;display:grid;align-content:space-between;gap:10px;padding:16px;transition:border-color .15s}
+.metricGrid button[aria-pressed=true]{background:var(--shade);border-color:var(--hue);box-shadow:inset 0 0 0 .5px var(--hue)}
+.metricGrid button:hover{border-color:var(--hue)}
+.metricGrid button span,.metricGrid button small{display:flex;align-items:center;gap:6px;line-height:1.25}
+.metricGrid button span{font-size:14px;font-weight:650}
+.metricGrid button small{color:var(--mid);font-weight:550;font-size:12.5px}
+.metricGrid button svg{color:var(--hue);flex:none}
+.metricGrid button b{font:800 clamp(25px,2.2vw,38px)/1.05 Gabarito;letter-spacing:-.03em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.activityChart{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
+.chartCaption{color:var(--mid);font-size:14px;margin:12px 0 7px}
+.chartCaption b{margin-left:5px;color:var(--hue)}
+.dailyPlot{display:flex;align-items:stretch;position:relative;height:142px;gap:4px;min-width:0;margin:4px 12px 22px;border-bottom:1px solid var(--admin-line);background:repeating-linear-gradient(to top,#eeeef6 0 1px,transparent 1px 25%)}
+.dailyPlot button{min-width:0;flex:1;position:relative;display:flex;justify-content:center;align-items:end;isolation:isolate;touch-action:manipulation;border-radius:6px}
+.dailyPlot button span{display:block;width:min(84%,42px);background:var(--hue);min-height:2px;border-radius:7px 7px 0 0}
+.dailyPlot button.picked{background:var(--shade)}
+.dailyPlot button small{font:550 12px Figtree;position:absolute;top:calc(100% + 9px);left:50%;translate:-50%;white-space:nowrap}
+.plotEmpty{display:flex;position:absolute;inset:50% auto auto 50%;translate:-50% -50%;padding:7px 12px;pointer-events:none;background:white;color:var(--mid);gap:8px;align-items:center;font-size:14px;white-space:nowrap}
+.liveQueue{display:flex;flex-direction:column;align-items:start;background:var(--ink);color:white;border-color:var(--ink)}
+.liveQueue h2,.liveQueue a,.liveQueue .tag{display:flex;align-items:center;gap:9px}
+.liveQueue h2 svg{color:var(--butter)}
+.liveQueue .tag{margin:16px 0 18px;min-height:30px}
+.liveQueue a{flex:1;width:100%;min-height:52px;border-top:1px solid #ffffff24;font-size:14px;font-weight:600;line-height:1.3}
+.liveQueue a:hover,.liveQueue a:focus-visible{color:var(--butter)}
+.liveQueue a b{margin-left:auto;font:700 19px Gabarito;white-space:nowrap}
+.liveQueue a svg{color:#d5d1eb;flex:none}
+.liveQueue small{color:#d8d4ed;margin-top:16px;font-size:13px}
+.adminAlerts{display:grid;gap:7px;margin-top:16px}
+.adminAlerts a{background:#fff0c9;color:#604510;display:flex;align-items:center;padding:12px 16px;gap:10px;border-radius:14px;font-size:14px;font-weight:600}
+.adminAlerts a.bad{color:#932948;background:#ffe4eb}
+.adminAlerts a svg{flex:none}
+.adminAlerts a span{flex:1}
+.factGrid,.detailGrid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.detailGrid{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.facts dl{margin:12px 0 0;font-size:15px}
+.facts dl div,.planMix a{display:flex;justify-content:space-between;align-items:center;gap:9px;min-height:39px;border-top:1px solid #f2f0f7}
+.facts dt{color:var(--mid)}
+.facts dd{font-weight:700;margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.planMix a{display:grid;grid-template-columns:1fr auto;gap:5px;padding-top:12px;font-size:14px;font-weight:600;border:none}
+.planMix a:hover{text-decoration:underline}
+.planMix i{grid-column:1/-1;display:block;height:7px;border-radius:9px;background:#efedf7}
+.planMix i i{background:#8371d4}
+.planMix a:nth-of-type(2) i i{background:#eba716}
+.planMix a:nth-of-type(3) i i{background:#509de2}
+.planMix a:nth-of-type(4) i i{background:var(--berry)}
+.adminApp .adminPanel .tw{padding:0;border:0;border-radius:0;box-shadow:none}
+.detailGrid .adminPanel>h2{margin-bottom:16px}
+/* Search and work queues */
+.recordSearch,.pages,.controlNav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.recordSearch{padding:14px;margin-bottom:16px}
+.recordSearch label{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 208px;color:var(--mid);padding-inline:13px}
+.recordSearch label,.recordSearch select{background:var(--soft);border:1px solid #efedf7;border-radius:13px;min-height:43px;font-size:15px}
+.recordSearch label:focus-within{outline:2px solid #6750cd}
+.recordSearch input{flex:1;min-width:0;color:var(--ink);border:none;outline:none;background:none}
+.recordSearch select{max-width:100%;padding:0 9px;font-size:14px;font-weight:600}
+.recordSearch .btn{min-height:43px}
+.resetSearch{font-size:14px;font-weight:650;margin-inline:8px}
+.adminEmpty{padding:54px 18px;display:grid;justify-items:center;gap:14px}
+.adminEmpty svg{color:#7563b9}
+.pages{margin-top:16px}
+.pages span{margin-right:auto;color:var(--mid);font-size:14px}
+.liveToggle{background:#e4f6ec;color:#116544;padding:9px 13px;border-radius:13px;font-weight:650;font-size:14px}
+.liveToggle:before{content:'';background:currentColor;width:8px;height:8px;border-radius:50%}
+.liveToggle[aria-pressed=false]{background:#e5e3ef;color:var(--mid)}
+.adminApp .tw{padding:0}
+.adminApp .tw th{background:#fbfbfe;font-size:13px;padding:14px 12px}
+.adminApp .tw td{font-size:15px;padding-block:15px}
+.adminApp .tw :is(th,td):first-child{padding-left:19px}
+.adminApp .tw :is(th,td):last-child{padding-right:19px}
+.adminApp .tw :is(td,th) .mid{font-size:13.5px}
+.adminApp .tw .row{flex-wrap:wrap}
+.recordId{font-size:11.5px;color:var(--mid);overflow-wrap:anywhere}
+.adminApp .recordId,.adminApp .records td:first-child{overflow-wrap:anywhere;min-width:145px}
+.adminApp .records .tw button{font-size:14px;padding-inline:12px;min-height:37px}
+.adminApp .records .tw button:hover{background:var(--ink);color:white}
+.adminApp .tw .tag{font-size:13px}
+.adminApp .records dialog .toast{position:sticky;left:unset;translate:none;transform:none;bottom:8px;justify-self:center}
+.adminApp .records dialog{border-radius:24px;overflow-wrap:anywhere}
+.adminApp .records dialog .cols>*{min-width:0}
+.adminApp .main .box,.adminApp .main .sect{padding:22px}
+.adminApp .adminPlans>.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.adminPlans .box h3{font-size:25px}
+.adminPlans .box .row{flex-wrap:wrap}
+.adminPlans .field,.adminApp .sect .field{min-width:0;grid-template-columns:minmax(0,1fr)}
+.adminApp .adminPlans>.cols>.box{border-top:5px solid #c9c3ea}
+.adminApp .adminPlans>.cols>.box:nth-child(2){border-top-color:#ffcb5a}
+.adminApp .adminPlans>.cols>.box:nth-child(3){border-top-color:#90c7ff}
+.adminApp .adminPlans>.cols>.box:nth-child(4){border-top-color:#ffa5bf}
+.adminApp .main .save{background:linear-gradient(transparent,#f7f6fb 28%);padding:26px 0 12px;z-index:5}
+.adminApp .main .save .btn{background:var(--berry)}
+.controlNav{margin-bottom:18px}
+.controlNav a{font-weight:650;font-size:14px;padding:10px 15px;border-radius:13px;background:#e9e6f7}
+.controlNav a:hover{color:white;background:var(--ink)}
+.adminApp .sect{scroll-margin-top:18px}
+.adminApp .sect .tog{background:var(--paper,#f7f6fb);border-radius:13px;padding:9px 13px;font-size:15px}
+.adminApp .sect .set{gap:12px}
+@media(min-width:861px){
+  .adminApp .side{overflow-y:auto}
+  .adminApp .side nav a:last-child{margin-top:12px;border:1px solid var(--line)}
+}
+@media(max-width:1370px){
+  .metricGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metricGrid button{gap:5px;padding:13px 16px}
+  .liveQueue a{min-height:62px}
+  .adminPanel{padding:18px}
+  .factGrid,.detailGrid,.trends,.reportLayout{gap:12px}
+}
+@media(max-width:1120px){
+  .reportLayout{grid-template-columns:minmax(0,1fr)}
+  .liveQueue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:center}
+  .liveQueue .tag{justify-self:end;margin:0}
+  .liveQueue h2{margin-bottom:12px}
+  .liveQueue a{min-height:48px}
+  .factGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .detailGrid{grid-template-columns:1fr}
+  .adminApp .main .box{padding:17px}
+  .adminApp .adminPlans>.cols .cols{grid-template-columns:1fr!important}
+}
+@media(max-width:860px){
+  .adminName{display:none}
+  .adminApp .side{border:none}
+  .adminApp .side nav a,.adminApp .adminMore{font-size:12px;position:relative;flex:1 1 0;min-width:0}
+  .adminApp .side nav a.adminSecondary{display:none}
+  .adminApp .adminMore{display:flex;align-items:center;justify-content:center;gap:2px;padding:7px 4px;flex-direction:column;color:var(--mid);border-radius:14px;font-weight:600}
+  .adminMenu{margin:auto auto max(12px,env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px))}
+  .adminMenu>div{padding:18px;display:grid;gap:4px}
+  .adminMenu h2{font-size:25px}
+  .adminMenu a,.adminExit{display:flex;align-items:center;gap:12px;border-radius:13px;min-height:48px;padding-inline:12px;font-weight:600}
+  .adminMenu a[aria-current],.adminMenu a:hover{background:#efeafe;color:#544098}
+  .adminExit{color:var(--bad)}
+  .adminApp .side nav a .tag{position:absolute;right:0;top:0;font-size:10px;padding:1px 5px}
+  .adminApp .main .save{bottom:68px}
+}
+@media(max-width:700px){
+  .adminApp .main{padding:18px 14px 30px}
+  .adminApp .bar{gap:14px;margin:0 0 17px}
+  .adminApp .bar p{font-size:15px}
+  .rangeTools{justify-content:space-between;width:100%;flex-wrap:wrap}
+  .rangeTools nav a{font-size:13px;padding:7px 9px}
+  .adminApp .rangeTools .btn{padding-inline:11px;font-size:14px}
+  .metricGrid button{padding:13px 10px;border-radius:17px;gap:7px}
+  .metricGrid button span{font-size:13px}
+  .metricGrid button span svg{width:16px}
+  .metricGrid button small{font-size:12px}
+  .adminPanel h2{font-size:21px}
+  .factGrid,.adminApp .adminPlans>.cols,.adminApp .cols{grid-template-columns:minmax(0,1fr)}
+  .adminApp .adminPlans>.cols .cols{grid-template-columns:1fr 1fr!important}
+  .adminApp .adminPlans .box.row>.field{flex:1 1 90px}
+  .liveQueue{column-gap:12px}
+  .liveQueue .tag{font-size:11px;gap:4px;padding-inline:7px;text-align:center;white-space:normal}
+  .liveQueue h2{margin:0}
+  .liveQueue a{gap:6px;font-size:13px;margin-top:6px}
+  .liveQueue a svg{display:none}
+  .liveQueue small{grid-column:1/-1}
+  .recordSearch{gap:7px;padding:10px}
+  .recordSearch label{flex-basis:100%}
+  .recordSearch select{flex:1 1 40%;min-width:0}
+  .recordSearch .btn{flex:1}
+  .adminApp .records dialog>div{padding:17px!important}
+  .adminApp .records :is(table,tbody,tr,td){display:block}
+  .adminApp .records .tw{background:none;border:none;border-radius:0}
+  .adminApp .records .tw thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .adminApp .records .tw tr{background:white;border:1px solid var(--admin-line);border-radius:19px;padding:13px 15px;margin-bottom:12px}
+  .adminApp .records .tw td{border:0;padding:5px 0!important;text-align:right;font-size:14px;overflow-wrap:anywhere;min-width:0;display:flex;align-items:center;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+  .adminApp .records .tw td:first-child,.adminApp .records .tw td:has(.recordId){text-align:left;display:block}
+  .adminApp .records .tw td:first-child{border-bottom:1px solid var(--line);padding-bottom:11px!important;margin-bottom:6px;font-size:16px}
+  .adminApp .records .tw td:before{content:attr(data-label);font-size:13px;color:var(--mid);margin-right:auto}
+  .adminApp .records .tw td:empty{display:none}
+  .adminApp .records .tw td .row{flex-wrap:wrap}
+  .adminApp .side nav a,.adminApp .adminMore{font-size:clamp(10px,3.2vw,12px)}
+}
+.accountSummary{display:grid;gap:7px;padding:16px;border-radius:18px;background:#f2f0fb}
+.accountSummary p{font-size:14px;color:var(--mid);margin:0}
+.accountSummary .row{flex-wrap:wrap;gap:5px}
+.accountSummary .row:last-child{margin-top:6px}
+.accountSummary .row .btn{font-size:14px;padding:6px 11px}
+.adminApp .records dialog .grow{overflow-wrap:anywhere;min-width:0}
+.adminApp .records dialog .cols>section{min-width:0;overflow-wrap:anywhere}
+.adminApp .records dialog td:first-child{min-width:0}
+@media(max-width:700px){
+  .adminApp .records dialog table{display:table}
+  .adminApp .records dialog tbody{display:table-row-group}
+  .adminApp .records dialog tr{display:table-row}
+  .adminApp .records dialog td{display:table-cell}
+}
+.adPlanner{display:grid;grid-template-columns:minmax(310px,.85fr) minmax(0,1.25fr);gap:16px}
+.adPlanner .adminPanel{display:grid;gap:19px;align-content:start}
+.adSlider,.adPresets,.adFunnel,.adFunnel>div{display:flex;gap:8px}
+.adSlider,.adFunnel>div{flex-direction:column}
+.adSlider input{accent-color:#514697;width:100%;cursor:pointer}
+.adSlider span,.adResults dl>div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}
+.adPresets{gap:4px;flex-wrap:wrap}
+.adPresets button{flex:1;border-radius:11px;padding:9px 7px;font-size:14px;background:var(--soft);font-weight:650}
+.adPresets button[aria-pressed=true]{color:white;background:var(--ink)}
+.adPlanner .adResults{background:#252143;color:white}
+.adResults p{font-size:15px;color:#dfdaf7}
+.adResults dl{margin:0}
+.adResults dl>div{padding:12px 0;border-block-start:1px solid #ffffff24}
+.adResults dd{margin:0;color:#ffe591;font-weight:750}
+.adFunnel>div{background:#efeaff;flex:1;color:var(--ink);padding:16px;border-radius:15px;justify-content:space-between}
+.adFunnel>div:nth-child(2){background:#d6efff}
+.adFunnel>div:last-child{background:#ffdf7f}
+.adFunnel b{font:750 34px Gabarito}
+.adFunnel span{font-size:14px;font-weight:600}
+.adCompare{grid-column:1/-1}
+.adCompare a{text-decoration:underline}
+.adCompare p{font-size:15px}
+@media(max-width:1140px){.adPlanner{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  .adFunnel{flex-direction:column}
+  .adFunnel>div{flex-direction:row;padding:10px 14px;align-items:center}
+  .adFunnel b{font-size:24px}
+  .adPlanner .adminPanel{font-size:14px;gap:14px}
+}

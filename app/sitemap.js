@@ -1,0 +1,2 @@
+import { EXAMPLES, FILMS3D } from '@/lib/examples.mjs'; import { KINDS } from '@/lib/kinds.mjs'; import { SITE } from '@/lib/seo';
+export default function sitemap() { return [['/', 1], ['/examples', 0.9], ...KINDS.map((k) => [`/make/${k.id}`, 0.8]), ...[...EXAMPLES, ...FILMS3D].map((e) => [`/examples/${e.slug}`, 0.6]), ['/signup', 0.5]].map(([p, priority]) => ({ url: SITE + p, priority, changeFrequency: 'weekly', ...(p.startsWith('/examples/') ? { images: [`${SITE}/share/${p.slice(10)}.jpg`] } : {}) })); }

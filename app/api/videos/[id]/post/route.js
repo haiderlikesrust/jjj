@@ -1,0 +1,3 @@
+import { one } from '@/lib/db.mjs'; import { api, apiUser, HttpError, tooMany } from '@/lib/auth'; import { postWords } from '@/lib/writer.mjs';
+/* Words to post with a finished video. */
+export const POST = api(async (req, { id }) => { const u = await apiUser(req), v = one('SELECT title,project FROM videos WHERE id=? AND user=?', id, u.id); if (!v) throw new HttpError(404, 'Video not found'); if (tooMany(`post:${u.id}`, 40, 1440)) throw new HttpError(429, 'That is a lot of captions for one day. Try again tomorrow.'); return Response.json(await postWords({ title: v.title, project: JSON.parse(v.project), user: u.id })); });

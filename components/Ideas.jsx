@@ -1,0 +1,12 @@
+'use client';
+import { useEffect, useMemo, useRef, useState } from 'react'; import { ArrowRight } from '@phosphor-icons/react/ssr'; import { RailControls } from './RailControls'; import SAMPLES from '@/lib/samples.json'; import { IDEAS } from '@/lib/ideas.js'; import { Film, calm, useSeen } from './Film';
+const film = (x) => { const drawn = {}, d = x.scene.cast.reduce((a, k) => a + k.act.reduce((n, q) => n + q[1], 0), 0), cast = x.scene.cast.map(({ made, ...k }) => { if (!made) return k; drawn[made] = SAMPLES.find((s) => s.id === made).drawing; return { ...k, drawn: made }; }); return { palette: 'butter', captions: 'pop', character: null, drawn, scenes: [{ kind: 'stage', seconds: d, ...x.scene, cast, says: [{ text: x.say, at: d * 0.35, until: d - 0.1 }] }] }; };
+const TINT = ['#FFD84D', '#BDEFD6', '#FFB9C7', '#BFE0FF', '#D6C9FF', '#FFC9A3'];
+/* One idea acts at a time, in turn. Pointing at one makes that one act. */
+export function Ideas({ use }) {
+  const rail = useRef(null), top = useRef(null), [seen, setSeen] = useState(false), [near, setNear] = useState(false), [turn, setTurn] = useState(0), [over, setOver] = useState(''), list = useMemo(() => IDEAS.map((x) => ({ ...x, film: film(x) })), []);
+  useSeen(top, setSeen); useEffect(() => { if (seen) setNear(true); }, [seen]);
+  useEffect(() => { if (!seen || over || calm()) return; const t = setTimeout(() => setTurn((n) => { const e = rail.current, w = e.firstElementChild.offsetWidth + 14, a = Math.ceil((e.scrollLeft - 8) / w), fit = Math.max(1, Math.floor(e.clientWidth / w)); return n + 1 >= a + fit || n + 1 < a ? Math.max(0, a) : n + 1; }), list[turn].film.scenes[0].seconds * 1000); return () => clearTimeout(t); }, [seen, over, turn]);
+  return <section className="idz" ref={top}><div className="bar"><h2>Story ideas</h2><RailControls rail={rail} label="ideas" /></div>
+    <div className="idr" ref={rail}>{list.map((x, i) => { const on = seen && (over ? over === x.id : turn === i) && !calm(); return <button key={x.id} className="idc" style={{ background: TINT[i % TINT.length] }} onPointerEnter={(e) => e.pointerType === 'mouse' && setOver(x.id)} onPointerLeave={() => setOver('')} onClick={() => use(x)}><span className="idv">{near && <Film project={x.film} playing={on} at={x.film.scenes[0].seconds * 0.55} label="" />}</span><b>{x.title}</b><span className="idu">Use this idea<ArrowRight size={16} weight="bold" /></span></button>; })}</div></section>;
+}

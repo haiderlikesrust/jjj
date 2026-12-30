@@ -1,0 +1,33 @@
+{
+  "name": "jellycut",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 4310",
+    "build": "next build",
+    "start": "next start -p 4310",
+    "worker": "node worker/index.mjs",
+    "seed": "node scripts/seed.mjs",
+    "examples": "node scripts/examples.mjs",
+    "test": "node --test tests/",
+    "engine3d": "node scripts/engine3d.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@fontsource-variable/newsreader": "^6.0.2",
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/bangers": "^6.0.1",
+    "@fontsource/patrick-hand": "^6.0.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "hyperframes": "^0.10.82",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
+    "standardwebhooks": "^1.4.2",
+    "three": "^0.188.0"
+  }
+}

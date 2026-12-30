@@ -1,0 +1,3 @@
+'use client';
+import { useState } from 'react'; import { useRouter } from 'next/navigation'; import { call } from './api';
+export function Ask({ kind, item, label, waiting, hot }) { const r = useRouter(), [m, setM] = useState(''), [b, setB] = useState(false); return <div style={{ marginTop: 'auto', display: 'grid', gap: 8 }}><button className={`btn ${hot ? 'red' : 'pale'}`} disabled={waiting || b} onClick={async () => { setB(true); setM(''); try { await call('/api/orders', 'POST', { kind, item }); r.refresh(); } catch (e) { setM(e.message); } setB(false); }}>{waiting ? 'Request sent' : label}</button>{m && <p className="err">{m}</p>}</div>; }
