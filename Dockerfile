@@ -22,7 +22,8 @@ COPY --from=build /app/engine3d ./engine3d
 COPY --from=build /app/worker ./worker
 COPY --from=build /app/deploy ./deploy
 COPY --from=build --chown=node:node /app/.next ./.next
-RUN install -d -o node -g node -m 0750 /app/data
+RUN install -d -o node -g node -m 0750 /app/data /app/public/deploy
+ENV JELLYCUT_SEALED_WHOP=1
 USER node
 EXPOSE 4310
 HEALTHCHECK --start-period=45s --interval=25s --timeout=6s --retries=3 \

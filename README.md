@@ -20,6 +20,10 @@ Create a single application from the `main` branch, using the root `Dockerfile` 
 3. Enter `OPENROUTER_API_KEY`, `WHOP_API_KEY` and any optional integration secrets as runtime variables over a secure connection. Keep them out of Git, build arguments and container logs. Use the Whop instructions below to configure webhooks. Without keys the site can use starter scripts but AI calls and checkout are unavailable.
 4. Verify that `/api/health` returns 200. The check requires a recent heartbeat from the render worker. In a private container console run `node deploy/admin.mjs you@example.com` once with an unused email. Store the generated password securely. This creates the first admin without any test accounts. Never use the development seed in production.
 
+### Encrypted Whop setting for jellycut.pro
+
+The Docker entry point keeps a private key in `/app/data/.secrets`. Include that directory in secure volume backups. After the first launch and HTTPS verification, run `node --env-file=.env.local scripts/seal-whop.mjs` on the owner's computer. It downloads the deployment's public key over verified HTTPS, encrypts the local Whop key, and prints only the `WHOP_API_KEY_SEALED` assignment. Save that assignment as a runtime environment variable and redeploy. The web process receives the decrypted key on startup. A plain runtime `WHOP_API_KEY` takes precedence if supplied. Startup logs report how many of the four offers passed a read-only check.
+
 ## Settings for the worker
 
 Set these in the environment the worker starts from (it does not read `.env.local`).
